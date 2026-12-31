@@ -73,3 +73,13 @@ npm run test:desktop
 ```
 
 O teste de segundo monitor físico, alternância com o software real de louvores e qualidade de leitura na igreja precisam ser feitos presencialmente.
+
+## Prévia da versão
+
+Capturas reais da interface em ensaio, com relógio simulado:
+
+![Mesa de operação](docs/previa.webp)
+
+![Arte ao vivo e cronômetro discreto](docs/telao.webp)
+
+![Últimos segundos](docs/contagem.webp)

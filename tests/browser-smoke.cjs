@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.IPTG_CHROMIUM_PATH?{executablePath:process.env.IPTG_CHROMIUM_PATH}: {})});
  try{
   const ctx=await browser.newContext({viewport:{width:1440,height:900},offline:true});
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));

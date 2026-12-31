@@ -10,6 +10,8 @@
   function render(){stage.render(E.frame(state));}
   if(native){native.onState(receive);native.currentState().then(receive).catch(()=>{});}
   else{const btn=document.getElementById('fullScreen');btn.hidden=false;
+    let toolTimer;function showTools(){document.body.classList.add('show-tools');clearTimeout(toolTimer);toolTimer=setTimeout(()=>document.body.classList.remove('show-tools'),2300);}
+    window.addEventListener('pointermove',showTools);window.addEventListener('pointerleave',()=>document.body.classList.remove('show-tools'));showTools();
     btn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{});};
     document.addEventListener('fullscreenchange',()=>btn.textContent=document.fullscreenElement?'Sair da tela cheia':'⛶ Tela cheia');
     window.addEventListener('message',e=>{if(e.source===window.opener&&e.data?.type==='iptg-state'&&(e.origin===location.origin||e.origin==='null'))receive(e.data.state);});

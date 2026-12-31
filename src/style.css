@@ -5,3 +5,14 @@
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.025)}}@keyframes sweep{0%,18%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}@keyframes glow{from{opacity:.35}to{opacity:.9}}@keyframes float{0%,100%{transform:translateY(2cqw);opacity:0}25%{opacity:.65}70%{opacity:.45;transform:translateY(-7cqw)}}@keyframes pulse{0%{transform:scale(.86);opacity:.54}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.art,.light-sweep,.glow,.particle,.pulse{animation:none!important}.art{transition:none}.particle{opacity:0!important}}
 @media(max-width:1050px){.topbar{padding:0 12px}.workspace{padding:14px}.below{grid-template-columns:1fr 280px}.scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modebar{flex-wrap:wrap}.timeline-info{text-align:right}.quick-actions{width:100%;justify-content:flex-end}.monitor-heading{align-items:flex-start;flex-wrap:wrap}.brand strong{font-size:16px}}@media(max-width:690px){.topbar{height:auto;min-height:75px;flex-wrap:wrap;padding:10px}.top-right{width:100%;justify-content:space-between}.monitors,.below{grid-template-columns:1fr}.workspace{padding:10px}.scene-grid{grid-template-columns:1fr 1fr}.mode-buttons button{font-size:12px}.timeline-info{min-width:100px}footer{flex-direction:column}.clock-block strong{font-size:18px}}
 .stage[data-scene=final] .project-value.wide-number{font-size:12.6cqw;letter-spacing:0}
+.monitor-heading{min-height:37px}.monitor-heading>div{flex:1}.monitor .stage{margin-inline:auto}
+.output .fullscreen-button{opacity:0;pointer-events:none}
+.output.show-tools .fullscreen-button,.output .fullscreen-button:focus-visible{opacity:.9;pointer-events:auto}
+.output:not(.show-tools){cursor:none}
+@media(min-width:1100px) and (max-height:1000px){
+ .topbar{height:64px}.workspace{padding:13px 18px 10px}.monitor{padding:10px}.monitor-heading{margin-bottom:8px}
+ .monitor .stage{max-width:560px}.modebar{margin:11px 0;padding:10px 13px}.scene-section,.settings{padding:12px}
+ .scene-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scene-caption{padding:6px 4px;min-height:30px}.scene-caption strong{font-size:12px}.settings summary{margin-bottom:10px}
+}
+@media(min-width:1100px) and (max-height:800px){.monitor .stage{max-width:460px}.scene-thumb{max-height:110px}}
+.output:not(.show-tools) .fullscreen-button:not(:focus-visible){opacity:0;pointer-events:none}
