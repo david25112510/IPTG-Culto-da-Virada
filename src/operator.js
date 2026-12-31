@@ -34,7 +34,7 @@
     $('nextScene').textContent=upcoming?sceneNames[upcoming[0]]:'Sequência concluída';
     $('nextTime').textContent=upcoming?dateFormatter.format(upcoming[1])+' · '+E.formatTime(E.remaining(upcoming[1],virtual)):dateFormatter.format(virtual);
   }
-  function configureFields(){for(const k of ['start','countdown','midnight','finalSeconds','celebrationSeconds'])$(k).value=state.config[k];$('motion').checked=state.config.motion;}
+  function configureFields(){for(const k of ['start','countdown','midnight','finalSeconds','celebrationSeconds'])$(k).value=state.config[k];$('motion').checked=state.config.motion;$('audioEnabled').checked=state.config.audioEnabled;$('audioVolume').value=state.config.audioVolume;$('audioVolumeValue').textContent=state.config.audioVolume+'%';}
   function choosePreview(id){preview=id;render();}
   for(const scene of E.SCENES){const b=document.createElement('button');b.className='scene-card';b.title=scene.description;const img=document.createElement('img');img.className='scene-thumb';img.src='src/assets/'+names[scene.id]+'.webp';img.alt='';const cap=document.createElement('span');cap.className='scene-caption';const strong=document.createElement('strong');strong.textContent=scene.title;const badge=document.createElement('small');cap.append(strong,badge);b.append(img,cap);b.addEventListener('click',()=>choosePreview(scene.id));b.addEventListener('dblclick',()=>take());$('scenes').append(b);sceneCards.set(scene.id,b);}
   function take(){
@@ -54,13 +54,15 @@
   $('test10').onclick=()=>test(10);$('test120').onclick=()=>test(120);
   function toggleBlack(){state={...state,black:!state.black};update();}
   $('blackout').onclick=toggleBlack;
+  $('audioEnabled').onchange=()=>{state={...state,config:{...state.config,audioEnabled:$('audioEnabled').checked}};persist();update();};
+  $('audioVolume').oninput=()=>{const volume=Number($('audioVolume').value);$('audioVolumeValue').textContent=volume+'%';state={...state,config:{...state.config,audioVolume:volume}};persist();update();};
   $('motion').onchange=()=>{state={...state,config:{...state.config,motion:$('motion').checked}};persist();update();};
   $('message').oninput=e=>{draftMessage=e.target.value;persist();render();};
   $('reference').oninput=e=>{draftReference=e.target.value;persist();render();};
   $('messagePreview').onclick=()=>{choosePreview('message');notify('Mensagem preparada. Envie ao vivo quando desejar.');};
   function normalizedTime(v){return /^\d\d:\d\d$/.test(v)?v+':00':v;}
   $('scheduleForm').onsubmit=e=>{e.preventDefault();try{const config=E.validateConfig({...state.config,start:normalizedTime($('start').value),countdown:normalizedTime($('countdown').value),midnight:normalizedTime($('midnight').value),finalSeconds:Number($('finalSeconds').value),celebrationSeconds:Number($('celebrationSeconds').value)});state={...state,config};persist();configureFields();update();notify('Horários salvos.');}catch(e){notify(e.message);}};
-  $('resetSchedule').onclick=()=>{state={...state,config:E.validateConfig(E.DEFAULTS)};persist();configureFields();update();notify('Horários originais restaurados.');};
+  $('resetSchedule').onclick=()=>{state={...state,config:E.validateConfig({...E.DEFAULTS,audioEnabled:state.config.audioEnabled,audioVolume:state.config.audioVolume})};persist();configureFields();update();notify('Horários originais restaurados.');};
   function applyOutputStatus(info){outputOpen=Boolean(info.open);suspended=Boolean(info.suspended);status();if(info.warning)notify(info.warning);}
   async function listDisplays(){
     if(!native){$('display').disabled=true;$('outputHelp').textContent='Modo navegador: mova a janela de saída para o telão e pressione F11.';return;}

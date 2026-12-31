@@ -40,3 +40,18 @@ test('Retomada depois de projeção suspensa refaz fase pelo relógio',()=>{
 test('Todos os arquivos de arte possuem assinatura WebP e estão locais',()=>{
  const fs=require('node:fs'),path=require('node:path');for(const scene of E.SCENES){const b=fs.readFileSync(path.join(__dirname,'../src/assets',scene.id+'.webp'));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.length>10000);}
 });
+test('Preferências de áudio: padrão, silêncio, volume e validação',()=>{
+ const defaults=E.validateConfig({});assert.equal(defaults.audioEnabled,true);assert.equal(defaults.audioVolume,45);
+ assert.equal(E.validateConfig({audioEnabled:false,audioVolume:0}).audioEnabled,false);
+ assert.throws(()=>E.validateConfig({audioEnabled:'false'}));assert.throws(()=>E.validateConfig({audioVolume:101}));
+ assert.throws(()=>E.validateConfig({audioVolume:-1}));assert.throws(()=>E.validateConfig({audioVolume:40.5}));
+});
+test('Cada segundo da contagem tem um só impacto, sem tocar durante o culto',()=>{
+ const {createCueTracker}=require('../src/audio'),c=createCueTracker(),state=E.initial(),cues=[];
+ for(let t=s.final-100;t<=s.midnight+100;t+=100){const cue=c.count(E.frame(state,t),10);if(cue!==null)cues.push(cue);}
+ assert.deepEqual(cues,[10,9,8,7,6,5,4,3,2,1]);
+ assert.equal(c.count({scene:'service',seconds:8},10),null);
+ assert.equal(c.count({scene:'final',seconds:10},10),10);
+ assert.equal(c.count({scene:'final',seconds:10},10),null);
+ assert.equal(c.count({scene:'final',seconds:7},10),7); // no retroactive playback
+});

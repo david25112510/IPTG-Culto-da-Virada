@@ -33,3 +33,5 @@
 @keyframes opening-reveal{0%,66%{opacity:1}100%{opacity:0}}
 @keyframes opening-title{0%{transform:scale(.83);opacity:0}18%{transform:scale(1.01);opacity:1}68%{transform:scale(1.035);opacity:1}100%{transform:scale(1.09);opacity:0}}
 @media(prefers-reduced-motion:reduce){.stage[data-scene=celebrate] .art.active,.stage[data-scene=celebrate] .light-sweep,.stage[data-scene=celebrate] .glow{animation:none!important}.stage[data-scene=celebrate] .celebration-opening{display:none!important}}
+.settings input[type=range]{accent-color:var(--gold);padding:0;margin:7px 0 5px;background:transparent;border:none;cursor:pointer}
+.audio-button{position:fixed;left:14px;bottom:14px;z-index:21;background:#292b20e8;border:1px solid #cbb27b;color:#fff0c9;padding:9px 13px;border-radius:7px;font-weight:650;box-shadow:0 2px 12px #0006}

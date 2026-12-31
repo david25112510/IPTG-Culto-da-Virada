@@ -84,3 +84,12 @@ Capturas reais da interface em ensaio, com relógio simulado:
 ![Arte ao vivo e cronômetro discreto](docs/telao.webp)
 
 ![Últimos segundos](docs/contagem.webp)
+
+## Efeitos sonoros da virada (v1.2.0)
+
+- Impacto sonoro acompanha cada número da contagem final; explosões com cauda de estalos acompanham as principais explosões da animação.
+- Efeitos originais incorporados localmente em MP3; não há dependência de internet, trilha musical ou locução.
+- **Som do telão**: ligue/desligue os efeitos e ajuste o volume de 0 a 100% (padrão 45%). A configuração é salva neste computador. O som não é reproduzido nos monitores de prévia.
+- Antes do culto, abra a janela do telão. Se o navegador pedir, clique em **Ativar som do telão** na própria janela; faça o **Ensaio · 10s** e confira o nível na mesa de áudio. Depois volte a **Automático**.
+- Tela preta, suspensão, fechamento ou fim da celebração interrompem os efeitos. A animação desativada também interrompe novos efeitos dos fogos.
+- O áudio sai pelo dispositivo padrão do sistema operacional, portanto selecione a saída ligada à mesa de som da igreja no Windows.

@@ -14,6 +14,10 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   popup.on('pageerror',e=>errors.push(e.message));
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='service'&&!document.querySelector('#outputStage').classList.contains('is-black'));
   assert.match(await popup.locator('.clock-digits').textContent(),/^\d+:\d\d:\d\d$/);
+  await popup.waitForFunction(()=>['ready','locked'].includes(document.querySelector('#outputStage').dataset.audioStatus));
+  if(await popup.locator('#enableAudio').isVisible())await popup.locator('#enableAudio').click();
+  await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.audioStatus==='ready');
+  assert.equal(await popup.locator('#outputStage').getAttribute('data-audio-count-cues'),'0');
   await page.locator('#blackout').click();await popup.waitForFunction(()=>document.querySelector('#outputStage').classList.contains('is-black'));
   await page.locator('#blackout').click();await popup.waitForFunction(()=>!document.querySelector('#outputStage').classList.contains('is-black'));
   await page.locator('#message').fill('Deus é fiel.');await page.locator('#reference').fill('Mensagem de teste');await page.locator('#messagePreview').click();
@@ -21,6 +25,12 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   await page.locator('#take').click();await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='message'&&document.querySelector('.project-value').textContent==='Deus é fiel.');
   await page.locator('#test10').click();await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='final');
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='celebrate',{},{timeout:15000});
+  assert.equal(await popup.locator('#outputStage').getAttribute('data-audio-count-cues'),'10');
+  await popup.waitForFunction(()=>Number(document.querySelector('#outputStage').dataset.audioFireCues)>0);
+  await page.locator('#audioEnabled').uncheck();
+  await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.audioVoices==='0');
+  await page.locator('#audioEnabled').check();
+  await popup.waitForFunction(()=>Number(document.querySelector('#outputStage').dataset.audioVoices)>0);
   // A real frame must contain visible sparks, not merely a canvas element.
   await popup.waitForFunction(()=>{
     const c=document.querySelector('#outputStage .celebration-canvas');if(!c||c.hidden||c.width<10)return false;
@@ -38,6 +48,6 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='growth');
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'browser-smoke.png',fullPage:true});
-  console.log('OK: projeção offline, preview, mensagem, blackout, fogos dinâmicos, controle de animação, virada, suspensão e retorno.');
+  console.log('OK: projeção offline, preview, mensagem, blackout, fogos dinâmicos, 10 impactos, som dos fogos, silenciar, controle de animação, virada, suspensão e retorno.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

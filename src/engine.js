@@ -14,7 +14,7 @@
     {id:'growth', title:'Ano do Crescimento', description:'Revelação do tema'},
     {id:'message', title:'Mensagem / versículo', description:'Texto personalizado'}
   ];
-  const DEFAULTS = Object.freeze({start:'22:30:00', countdown:'23:55:00', midnight:'00:00:00', finalSeconds:10, celebrationSeconds:15, motion:true});
+  const DEFAULTS = Object.freeze({start:'22:30:00', countdown:'23:55:00', midnight:'00:00:00', finalSeconds:10, celebrationSeconds:15, motion:true, audioEnabled:true, audioVolume:45});
   const validTime = t => typeof t === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(t);
   const secondsOf = t => t.split(':').reduce((n,x)=>n*60+Number(x),0);
   function eventTime(t, nextDay=false) {
@@ -25,9 +25,10 @@
     for (const k of ['start','countdown','midnight']) if(!validTime(c[k])) throw new Error('Horário inválido: '+k);
     if (!Number.isInteger(c.finalSeconds)||c.finalSeconds<1||c.finalSeconds>60) throw new Error('Contagem final: 1 a 60 segundos.');
     if (!Number.isInteger(c.celebrationSeconds)||c.celebrationSeconds<1||c.celebrationSeconds>300) throw new Error('Celebração: 1 a 300 segundos.');
+    if(typeof c.audioEnabled!=='boolean'||!Number.isInteger(c.audioVolume)||c.audioVolume<0||c.audioVolume>100) throw new Error('Som: volume de 0 a 100%.');
     const start=eventTime(c.start), countdown=eventTime(c.countdown), midnight=eventTime(c.midnight,true);
     if (!(start<countdown && countdown<midnight-c.finalSeconds*1000)) throw new Error('O início deve anteceder a preparação e a contagem final.');
-    return {start:c.start,countdown:c.countdown,midnight:c.midnight,finalSeconds:c.finalSeconds,celebrationSeconds:c.celebrationSeconds,motion:c.motion!==false};
+    return {start:c.start,countdown:c.countdown,midnight:c.midnight,finalSeconds:c.finalSeconds,celebrationSeconds:c.celebrationSeconds,motion:c.motion!==false,audioEnabled:c.audioEnabled,audioVolume:c.audioVolume};
   }
   function schedule(config=DEFAULTS) {
     const c=validateConfig(config);

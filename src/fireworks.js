@@ -1,4 +1,4 @@
-/* Realtime, silent celebration. All particles are procedural and offline. */
+/* Realtime celebration. All particles are procedural and offline. */
 (function(root){
   'use strict';
   const W=1600,H=900,TAU=Math.PI*2;
@@ -39,6 +39,7 @@
       return .21+.79*Math.max(horizontal,vertical);
     }
     function burst(x,y,size,kind){
+      if(typeof options.onBurst==='function')options.onBurst({x:x/W,y:y/H,size,kind});
       const ring=kind==='ring',willow=kind==='willow';
       const count=Math.floor((ring?106:willow?158:186)*density);
       const main=pick([palette[0],palette[1],palette[3],palette[4]]);
