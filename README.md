@@ -17,7 +17,7 @@ O modo navegador é uma alternativa offline, sem dependências. Não feche o pai
 Instale Node.js LTS no Windows; no terminal da pasta do projeto:
 
 ```powershell
-npm install
+npm ci
 npm test
 npm start
 npm run dist:win
@@ -56,3 +56,20 @@ O instalador e a versão portátil são gerados em `dist/`. A instalação/compi
 - `docs/OPERACAO.md`: roteiro de ensaio e contingência.
 
 Não existem contas, servidores externos, credenciais ou telemetria. As artes são locais e foram fornecidas/criadas para esse evento. A licença eventualmente aplicada ao código não implica autorização para reutilizar a identidade da igreja fora do evento.
+
+## Artes e testes
+
+A recepção utiliza a arte aprovada sem o logotipo preto (convertida para WebP). A tela do culto deriva dela sem a saudação de recepção. Celebração, palco e tema receberam remoção localizada da logo; as contagens usam texto dinâmico sobre cenários da mesma coleção. A versão final dos demais cenários deve ser conferida no telão da igreja. Os fundos raster têm 1672×941; a saída é responsiva 16:9, com texto e efeitos renderizados na resolução do monitor (inclusive Full HD/4K), sem afirmar que as imagens de fundo são nativamente 4K.
+
+Para executar a suíte completa em um computador com navegador instalado pelo Playwright:
+
+```powershell
+npm ci
+npx playwright install chromium
+npm test
+npm run check
+npm run test:browser
+npm run test:desktop
+```
+
+O teste de segundo monitor físico, alternância com o software real de louvores e qualidade de leitura na igreja precisam ser feitos presencialmente.

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IPTG · Controle de projeção</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body class="operator">
+<header class="topbar"><div class="brand"><span class="brand-mark">V</span><div><strong>Culto da Virada</strong><small>IPTG · Mesa de projeção</small></div></div><div class="top-right"><div class="clock-block"><span>BRASÍLIA (UTC−03)</span><strong id="wallClock">--:--:--</strong></div><span id="connection" class="status">Telão fechado</span><button id="openOutput" class="primary">Abrir telão</button></div></header>
+<main class="workspace">
+  <section class="monitors" aria-label="Monitores">
+    <div class="monitor"><div class="monitor-heading"><div><span class="tag preview-tag">PRÉVIA</span><strong id="previewName">Recepção</strong></div><button id="take" class="take">Enviar ao vivo →</button></div><div id="previewStage" class="stage"></div></div>
+    <div class="monitor"><div class="monitor-heading"><div><span class="tag live-tag">AO VIVO</span><strong id="liveName">Recepção</strong></div><span id="liveState" class="muted">Saída fechada</span></div><div id="liveStage" class="stage"></div></div>
+  </section>
+  <section class="modebar">
+    <div><span class="field-label">MODO DE OPERAÇÃO</span><div class="mode-buttons"><button data-mode="auto">Automático</button><button data-mode="manual">Manual</button><button data-mode="rehearsal">Ensaio</button></div></div>
+    <div class="timeline-info"><span id="scheduleLabel" class="field-label">PRÓXIMA ETAPA</span><strong id="nextScene">—</strong><span id="nextTime" class="muted"></span></div>
+    <div class="quick-actions"><button id="suspend">Suspender</button><button id="resume">Retomar</button><button id="blackout" class="danger">Tela preta</button></div>
+  </section>
+  <section class="below">
+    <div class="scene-section"><div class="section-head"><h2>Cenas</h2><span class="muted">Selecione para preparar a prévia</span></div><div class="scene-grid" id="scenes"></div></div>
+    <aside class="settings">
+      <details open><summary>Saída e ensaio</summary><label for="display">Monitor de projeção</label><select id="display"><option value="">Monitor secundário automático</option></select><p id="outputHelp" class="help"></p><div class="button-row"><button id="test120">Ensaio · 2 min</button><button id="test10">Ensaio · 10s</button></div><label class="check"><input id="motion" type="checkbox" checked> Animações de luz e partículas</label></details>
+      <details open><summary>Mensagem / versículo</summary><label for="message">Texto para o telão</label><textarea id="message" maxlength="350" rows="3" placeholder="Escreva a mensagem ou versículo"></textarea><label for="reference">Referência (opcional)</label><input id="reference" maxlength="80" placeholder="Ex.: Salmos 121:1"><button id="messagePreview">Preparar mensagem</button></details>
+      <details><summary>Horários do evento</summary><form id="scheduleForm"><label for="start">Início · 31/12</label><input type="time" id="start" step="1" required><label for="countdown">Contagem em destaque · 31/12</label><input type="time" id="countdown" step="1" required><label for="midnight">Virada · 01/01</label><input type="time" id="midnight" step="1" required><div class="two"><label>Últimos segundos<input type="number" id="finalSeconds" min="1" max="60" required></label><label>Celebração (s)<input type="number" id="celebrationSeconds" min="1" max="300" required></label></div><button type="submit" class="primary">Salvar horários</button><button type="button" id="resetSchedule">Restaurar padrão</button></form></details>
+    </aside>
+  </section>
+  <footer><span>Offline · Horário de Brasília · 31 dez 2026</span><span>Atalhos: B tela preta · Enter enviar prévia · Esc suspender</span></footer>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<script src="src/engine.js"></script><script src="src/stage.js"></script><script src="src/operator.js"></script>
+</body>
+</html>
