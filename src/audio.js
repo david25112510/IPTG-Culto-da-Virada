@@ -55,7 +55,7 @@
       if(scene!==frame.scene||!nextLive)lastBurst=-Infinity;
       scene=frame.scene;live=nextLive;
       const second=tracker.count(frame,config.finalSeconds);
-      if(live&&second!==null&&play('count',second<=3?1.25:1,second<=3?.91:1))countCues++;
+      if(live&&second!==null&&play('count'))countCues++;
     }
     function burst({x=.5,size=1}={}){
       if(!live||scene!=='celebrate'||!enabled||!ctx)return;

@@ -1,6 +1,6 @@
 {
   "name": "iptg-culto-da-virada",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Mesa de projeção offline para o Culto da Virada 2027 da IPTG",
   "main": "main.js",

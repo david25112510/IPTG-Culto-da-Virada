@@ -46,7 +46,7 @@ test('Preferências de áudio: padrão, silêncio, volume e validação',()=>{
  assert.throws(()=>E.validateConfig({audioEnabled:'false'}));assert.throws(()=>E.validateConfig({audioVolume:101}));
  assert.throws(()=>E.validateConfig({audioVolume:-1}));assert.throws(()=>E.validateConfig({audioVolume:40.5}));
 });
-test('Cada segundo da contagem tem um só impacto, sem tocar durante o culto',()=>{
+test('Cada segundo da contagem tem um só toque, sem tocar durante o culto',()=>{
  const {createCueTracker}=require('../src/audio'),c=createCueTracker(),state=E.initial(),cues=[];
  for(let t=s.final-100;t<=s.midnight+100;t+=100){const cue=c.count(E.frame(state,t),10);if(cue!==null)cues.push(cue);}
  assert.deepEqual(cues,[10,9,8,7,6,5,4,3,2,1]);
