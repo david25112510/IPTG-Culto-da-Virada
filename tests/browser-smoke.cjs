@@ -21,12 +21,23 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   await page.locator('#take').click();await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='message'&&document.querySelector('.project-value').textContent==='Deus é fiel.');
   await page.locator('#test10').click();await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='final');
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='celebrate',{},{timeout:15000});
+  // A real frame must contain visible sparks, not merely a canvas element.
+  await popup.waitForFunction(()=>{
+    const c=document.querySelector('#outputStage .celebration-canvas');if(!c||c.hidden||c.width<10)return false;
+    const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    for(let i=3;i<pixels.length;i+=4*7)if(pixels[i]>25)return true;return false;
+  },{},{timeout:5000});
+  await page.locator('#motion').uncheck();
+  await popup.waitForFunction(()=>document.querySelector('#outputStage .celebration-canvas').hidden);
+  await page.locator('#motion').check();
+  await popup.waitForFunction(()=>!document.querySelector('#outputStage .celebration-canvas').hidden);
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='growth',{},{timeout:20000});
+  assert.equal(await popup.locator('.celebration-canvas').evaluate(c=>c.hidden),true);
   await page.locator('#suspend').click();await page.waitForFunction(()=>document.querySelector('#connection').textContent==='Telão suspenso');
   const resumed=page.waitForEvent('popup');await page.locator('#resume').click();popup=await resumed;
   await popup.waitForFunction(()=>document.querySelector('#outputStage').dataset.scene==='growth');
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'browser-smoke.png',fullPage:true});
-  console.log('OK: projeção offline em janela separada, preview, mensagem, blackout, virada, suspensão e retorno.');
+  console.log('OK: projeção offline, preview, mensagem, blackout, fogos dinâmicos, controle de animação, virada, suspensão e retorno.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

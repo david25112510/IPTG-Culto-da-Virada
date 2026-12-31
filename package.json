@@ -1,13 +1,13 @@
 {
   "name": "iptg-culto-da-virada",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Mesa de projeção offline para o Culto da Virada 2027 da IPTG",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.js",
-    "check": "node --check main.js && node --check preload.js && node --check src/engine.js && node --check src/stage.js && node --check src/operator.js && node --check src/output.js",
+    "check": "node --check main.js && node --check preload.js && node --check src/engine.js && node --check src/fireworks.js && node --check src/stage.js && node --check src/operator.js && node --check src/output.js",
     "dist:win": "electron-builder --win nsis portable --x64",
     "test:browser": "node tests/browser-smoke.cjs",
     "test:desktop": "node tests/desktop-smoke.cjs"

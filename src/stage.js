@@ -10,6 +10,14 @@
     element.replaceChildren();
     const a=make('div','art art-a'), b=make('div','art art-b'), light=make('div','light-sweep'), glow=make('div','glow'), particles=make('div','particles');
     for(let i=0;i<(options.preview?12:42);i++){const p=make('i','particle',particles);p.style.setProperty('--x',((i*37.77)%100).toFixed(2)+'%');p.style.setProperty('--y',((i*19.23)%100).toFixed(2)+'%');p.style.setProperty('--d',(-i*0.71)+'s');p.style.setProperty('--t',(6+i%8)+'s');p.style.setProperty('--s',(0.13+i%5*0.05)+'cqw');}
+    const opening=make('div','celebration-opening');opening.setAttribute('aria-hidden','true');
+    opening.style.backgroundImage='url("src/assets/'+artwork.final+'")';
+    const openingChurch=make('div','celebration-opening-church',opening);openingChurch.textContent=church;
+    const openingTitles=make('div','celebration-opening-titles',opening);
+    const openingGreeting=make('div','celebration-opening-greeting',openingTitles);openingGreeting.textContent='FELIZ ANO NOVO';
+    const openingYear=make('div','celebration-opening-year',openingTitles);openingYear.textContent='2027';
+    const celebration=make('canvas','celebration-canvas');celebration.setAttribute('aria-hidden','true');celebration.hidden=true;
+    const fireworks=typeof root.createIPTGFireworks==='function'?root.createIPTGFireworks(celebration,options):null;
     const content=make('div','stage-content');
     const header=make('div','stage-church',content);header.textContent=church;
     const title=make('div','project-title',content), value=make('div','project-value',content), sub=make('div','project-sub',content);
@@ -31,6 +39,7 @@
       setScene(scene);
       element.classList.toggle('still',!f.motion);
       element.classList.toggle('is-black',Boolean(f.black));
+      if(fireworks)fireworks.setActive(scene==='celebrate'&&f.motion&&!f.black);
       header.hidden=!['countdown','final','growth','message'].includes(scene);
       content.hidden=!['countdown','final','growth','message'].includes(scene);
       clock.hidden=!['welcome','service','message'].includes(scene);

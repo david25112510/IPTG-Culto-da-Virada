@@ -28,6 +28,7 @@ O instalador e a versão portátil são gerados em `dist/`. A instalação/compi
 ## Operação
 
 - No modo **Automático**, a cena segue o horário absoluto do evento. Antes das 22h30, a recepção conta até o início. A partir das 22h30, o relógio pequeno conta até 2027; às 23h55, a contagem cresce; os últimos 10 segundos aparecem em destaque; às 00h00 entra a celebração, e 15 s depois o tema **O Ano do Crescimento**.
+- A celebração 1.1.0 começa com uma revelação cinematográfica do ano em palco escuro; em seguida, a arte clara de Feliz 2027 aparece com uma coreografia de fogos, fontes, luz e confetes renderizados em tempo real. Não é necessário baixar ou reproduzir vídeos. A duração continua configurável e a opção de animações desliga os efeitos.
 - Em **Manual**, selecione qualquer cena. Os cronômetros continuam usando o relógio real; a cena não muda sem comando.
 - Em **Ensaio**, a simulação é isolada do horário real. Não altera o relógio do Windows.
 - **Suspender** oculta a janela no Electron (no navegador fecha a saída). Abra o sistema de louvores normalmente; depois pressione **Retomar**. A projeção volta no tempo correto. No modo navegador, selecione novamente o monitor caso necessário.
